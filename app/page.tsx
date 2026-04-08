@@ -1,37 +1,62 @@
 // app/page.tsx
 // 这是可直接放进 Next.js 项目的首页代码
 
-const products = [
+type Product = {
+  name: string;
+  subtitle: string;
+  price: string;
+  original: string;
+  badge: string;
+  description: string;
+  points: string[];
+  cta: string;
+  hot: boolean;
+};
+
+type Step = {
+  title: string;
+  desc: string;
+};
+
+type FAQ = {
+  q: string;
+  a: string;
+};
+
+const products: Product[] = [
+  {
+    name: "ChatGPT Business",
+    subtitle: "邀请制，更稳更快",
+    price: "¥160/月",
+    original: "¥260",
+    badge: "爆款推荐",
+    description:
+      "Business 为邀请制开通，不影响你的个人账户，安全性更高，整体性能更高、速度更快，十分推荐优先使用。",
+    points: ["不影响个人账户", "邀请制开通", "性能更高速度更快"],
+    cta: "立即购买 Business",
+    hot: true,
+  },
   {
     name: "ChatGPT Plus",
     subtitle: "个人高频使用首选",
     price: "¥140/月",
     original: "¥200",
-    badge: "爆款推荐",
-    description: "适合日常问答、学习、写作、翻译、内容整理等高频场景。",
-    points: ["稳定开通", "适合个人用户", "售后支持"],
+    badge: "热门选择",
+    description:
+      "适合日常问答、学习、写作、翻译、内容整理等高频场景。默认提供全新账号，更适合重视账号安全和历史记录隔离的用户。",
+    points: ["提供全新账号", "不建议直充自己账号", "售后支持"],
     cta: "立即购买 ChatGPT Plus",
-    hot: true,
-  },
-  {
-    name: "ChatGPT Business",
-    subtitle: "团队协作与办公效率",
-    price: "¥160/月",
-    original: "¥260",
-    badge: "团队版",
-    description: "适合小团队、工作室、协作办公与企业日常 AI 提效场景。",
-    points: ["团队办公", "更适合协作", "客服对接"],
-    cta: "立即购买 Business",
     hot: false,
   },
   {
-    name: "Gemini",
-    subtitle: "高性价比长期使用",
-    price: "¥210/年",
-    original: "¥399",
+    name: "Gemini Business",
+    subtitle: "功能更全，按月开通",
+    price: "¥100/月",
+    original: "¥210",
     badge: "高性价比",
-    description: "适合轻中度用户、长期使用需求与追求低成本的入门用户。",
-    points: ["按年更划算", "长期使用", "稳定供应"],
+    description:
+      "Gemini Business 模式，支持 Gemini 3 Pro (Preview)、2.5 Pro、2.5 Flash、Nano Banana Pro 等功能，适合长期高频使用。",
+    points: ["Gemini 3 Pro (Preview)", "2.5 Pro & 2.5 Flash", "Nano Banana Pro"],
     cta: "立即购买 Gemini",
     hot: false,
   },
@@ -48,48 +73,52 @@ const products = [
   },
 ];
 
-const highlights = [
-  "打开网页即可下单",
-  "微信客服人工承接",
-  "后续引导进入小程序",
-  "适合做私域沉淀与复购",
+const highlights: string[] = [
+  "打开网页即可扫码付款",
+  "付款后联系客服完成充值",
+  "重点推荐 ChatGPT Business",
+  "页面现在即可直接成交",
 ];
 
-const steps = [
+const steps: Step[] = [
   {
     title: "选产品",
-    desc: "用户进入网站后，直接选择需要的 AI 会员产品。",
+    desc: "进入网站后直接选择需要的会员产品，优先推荐 ChatGPT Business。",
   },
   {
-    title: "立即下单",
-    desc: "点击购买按钮，进入下单或支付流程。",
+    title: "扫码支付",
+    desc: "使用页面里的微信收款码直接付款，支付流程更直接。",
   },
   {
-    title: "添加客服",
-    desc: "支付成功后自动提示添加微信 flypig513 进行确认。",
+    title: "联系微信",
+    desc: "付款后按页面提示联系微信 flypig513，并发送付款截图。",
   },
   {
-    title: "进入小程序",
-    desc: "后续通过你的小程序查看订单、售后与复购。",
+    title: "完成充值",
+    desc: "确认付款和产品信息后，我们会尽快为你完成充值。",
   },
 ];
 
-const faqs = [
+const faqs: FAQ[] = [
   {
     q: "多久可以处理？",
     a: "一般下单后 5 到 30 分钟内安排处理，高峰期会有客服说明。",
   },
   {
-    q: "买完后怎么联系你？",
-    a: "页面底部、按钮区域和下单引导都会提示添加微信：flypig513。",
+    q: "ChatGPT Plus 为什么默认提供新账号？",
+    a: "由于充值 Plus 存在一定风险，为了尽量保护你主账号中宝贵的历史信息和使用记录，我们默认提供全新账号，因此不推荐直接充值到你自己的主账号。",
   },
   {
-    q: "小程序什么时候接入？",
-    a: "现在页面已经预留了引导区，等你给我二维码后就能直接加进去。",
+    q: "ChatGPT Business 有什么优势？",
+    a: "Business 为邀请制开通，不影响个人账户，安全性更高，整体性能和速度表现也更好，更推荐长期使用用户优先选择。",
   },
   {
-    q: "这个页面之后能接支付吗？",
-    a: "可以，下一步就能把按钮改成真实下单与支付流程。",
+    q: "退款与售后怎么处理？",
+    a: "因数字服务一经开通即产生实际成本，非账号问题、非服务异常情况通常不支持退款；如遇账号异常或被封，我们会先协助处理，若确认无法继续使用，将扣除 20 元服务费后按未使用天数进行退款。若未成功开通或超过承诺时间未处理，也支持联系客服退款或重新交付。",
+  },
+  {
+    q: "支付后怎么完成充值？",
+    a: "用户扫码支付后，请联系微信 flypig513，发送付款截图与购买产品信息，我们会尽快完成充值。",
   },
 ];
 
@@ -111,21 +140,7 @@ function SectionTitle({
   );
 }
 
-function ProductCard({
-  item,
-}: {
-  item: {
-    name: string;
-    subtitle: string;
-    price: string;
-    original: string;
-    badge: string;
-    description: string;
-    points: string[];
-    cta: string;
-    hot: boolean;
-  };
-}) {
+function ProductCard({ item }: { item: Product }) {
   return (
     <div
       className={`group relative overflow-hidden rounded-3xl border p-6 transition duration-300 hover:-translate-y-1 ${
@@ -177,10 +192,10 @@ function ProductCard({
             {item.cta}
           </a>
           <a
-            href="#wechat"
+            href="#order"
             className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
           >
-            先加客服咨询
+            扫码付款
           </a>
         </div>
       </div>
@@ -199,10 +214,18 @@ export default function AiMembershipDemoPage() {
           </div>
 
           <div className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-            <a href="#products" className="hover:text-white">产品价格</a>
-            <a href="#how" className="hover:text-white">下单流程</a>
-            <a href="#faq" className="hover:text-white">常见问题</a>
-            <a href="#wechat" className="hover:text-white">联系客服</a>
+            <a href="#products" className="hover:text-white">
+              产品价格
+            </a>
+            <a href="#order" className="hover:text-white">
+              立即付款
+            </a>
+            <a href="#how" className="hover:text-white">
+              充值流程
+            </a>
+            <a href="#faq" className="hover:text-white">
+              购买须知
+            </a>
           </div>
 
           <a
@@ -235,8 +258,7 @@ export default function AiMembershipDemoPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-              这是你的正式成交页雏形：用户访问域名后就能看到产品、价格、购买按钮与客服联系方式。
-              后续再接入支付和小程序二维码，就能形成完整成交闭环。
+              ChatGPT、Claude、Gemini 热门会员优惠开通。支持微信扫码付款，付款后联系客服即可快速处理。
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -247,16 +269,19 @@ export default function AiMembershipDemoPage() {
                 查看全部产品并下单
               </a>
               <a
-                href="#wechat"
+                href="#order"
                 className="rounded-2xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur hover:bg-white/10"
               >
-                添加客服微信 flypig513
+                立即扫码付款
               </a>
             </div>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:max-w-2xl">
               {highlights.map((item) => (
-                <div key={item} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">
+                <div
+                  key={item}
+                  className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200"
+                >
                   {item}
                 </div>
               ))}
@@ -268,44 +293,46 @@ export default function AiMembershipDemoPage() {
               <div className="rounded-[24px] border border-white/10 bg-slate-900/80 p-5">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm text-slate-400">成交页核心引导</div>
-                    <div className="mt-1 text-2xl font-semibold text-white">付款后引导进入私域</div>
+                    <div className="text-sm text-slate-400">热卖推荐</div>
+                    <div className="mt-1 text-2xl font-semibold text-white">ChatGPT Business</div>
                   </div>
                   <div className="rounded-full bg-emerald-400/15 px-3 py-1 text-sm text-emerald-300">
-                    当前可先人工承接
+                    当前主推
                   </div>
                 </div>
 
                 <div className="mt-5 space-y-3 rounded-2xl bg-slate-800/70 p-4 text-sm text-slate-300">
                   <div className="flex items-center justify-between">
-                    <span>品牌名</span>
-                    <span className="font-medium text-white">AI together</span>
+                    <span>价格</span>
+                    <span className="font-medium text-white">¥160/月</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>客服微信</span>
-                    <span className="font-medium text-white">flypig513</span>
+                    <span>模式</span>
+                    <span className="font-medium text-white">邀请制开通</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>成交模式</span>
-                    <span className="font-medium text-white">网页下单 → 小程序承接</span>
+                    <span>特点</span>
+                    <span className="font-medium text-white">更稳更快，不影响个人账户</span>
                   </div>
                 </div>
 
                 <div className="mt-5 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
-                  <div className="text-sm text-cyan-200">下一步接入</div>
-                  <div className="mt-1 text-lg font-semibold text-white">支付按钮、成功页、小程序二维码</div>
+                  <div className="text-sm text-cyan-200">推荐开通</div>
+                  <div className="mt-1 text-lg font-semibold text-white">
+                    扫码付款后，联系客服即可完成充值
+                  </div>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <a
                       href="#order"
                       className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-950"
                     >
-                      继续做下单页
+                      立即付款
                     </a>
                     <a
-                      href="#wechat"
+                      href="#faq"
                       className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm text-white"
                     >
-                      先联系客服承接
+                      查看购买须知
                     </a>
                   </div>
                 </div>
@@ -316,11 +343,7 @@ export default function AiMembershipDemoPage() {
       </section>
 
       <section id="products" className="mx-auto max-w-7xl px-6 py-18 lg:px-10">
-        <SectionTitle
-          eyebrow="产品与价格"
-          title="直接展示真实产品，用户进站就能选"
-          desc="这一屏就是成交页最核心的部分。产品、价格、立即购买按钮都已经放进去了，后面只需要把按钮接到真实下单流程即可。"
-        />
+        <SectionTitle eyebrow="产品与价格" title="热门 AI 会员，按需选择开通" />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {products.map((item) => (
@@ -332,56 +355,57 @@ export default function AiMembershipDemoPage() {
       <section id="order" className="border-y border-white/10 bg-white/[0.03]">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-18 lg:grid-cols-[1fr_0.95fr] lg:px-10">
           <div>
-            <SectionTitle
-              eyebrow="下单动作"
-              title="现在就可以把这里做成真实下单入口"
-              desc="当前阶段建议先把按钮做成表单或联系客服承接；下一阶段再接支付，形成真正的网站订单流。"
-            />
+            <SectionTitle eyebrow="立即开通" title="扫码支付后，联系客服完成充值" />
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-5">
-                <div className="text-lg font-semibold text-white">方案一：先人工承接</div>
+              <div className="rounded-3xl border border-cyan-400/20 bg-cyan-400/10 p-5">
+                <div className="text-lg font-semibold text-white">直接扫码付款</div>
                 <p className="mt-3 text-sm leading-6 text-slate-300">
-                  用户点击购买后，跳到客服说明区，先加微信成交。最快上线，最适合现在先验证流量和转化。
+                  用户选择产品后，直接扫码支付即可，无需额外跳转，流程更短更容易成交。
                 </p>
               </div>
-              <div className="rounded-3xl border border-cyan-400/20 bg-cyan-400/10 p-5">
-                <div className="text-lg font-semibold text-white">方案二：下一步接支付</div>
+              <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-5">
+                <div className="text-lg font-semibold text-white">付款后联系客服</div>
                 <p className="mt-3 text-sm leading-6 text-slate-300">
-                  点击购买后创建订单，发起支付，支付成功后再引导进入你的小程序。
+                  付款完成后按页面提示联系微信 flypig513，发送付款截图与购买产品信息，即可完成充值。
                 </p>
               </div>
             </div>
           </div>
 
           <div className="rounded-[30px] border border-white/10 bg-slate-900/80 p-6">
-            <div className="text-sm uppercase tracking-[0.2em] text-cyan-300">下单引导示例</div>
-            <h3 className="mt-3 text-2xl font-bold">立即购买 / 提交订单</h3>
+            <div className="text-sm uppercase tracking-[0.2em] text-cyan-300">微信付款</div>
+            <h3 className="mt-3 text-2xl font-bold">扫码付款后联系客服完成充值</h3>
             <p className="mt-3 text-sm leading-6 text-slate-300">
-              这块可以继续扩展成真实表单页，填写产品、联系方式、备注需求，或者直接接支付。
+              扫码完成付款后，添加微信 flypig513，发送付款截图和购买产品名称即可安排处理。
             </p>
 
+            <div className="mt-6 overflow-hidden rounded-3xl border border-white/10 bg-white p-4 text-slate-900">
+              <img
+                src="/wechat-pay.jpg"
+                alt="微信支付收款码"
+                className="h-auto w-full rounded-2xl object-cover"
+              />
+            </div>
+
             <div className="mt-6 space-y-3">
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
-                选择产品：ChatGPT Plus / Business / Gemini / Claude
+              <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm text-slate-100">
+                支付成功后，请立即联系微信：flypig513
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
-                联系方式：后续可接手机号、微信号或邮箱
+                联系时请发送：付款截图 + 购买产品名称
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
-                支付方式：下一步可对接微信支付
+                处理时效：一般 5-30 分钟内安排
               </div>
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <a
-                href="#wechat"
-                className="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-950"
-              >
-                先走微信成交
-              </a>
+              <button className="rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-950">
+                已付款，联系微信 flypig513
+              </button>
               <button className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white">
-                预留支付按钮
+                保存收款码并付款
               </button>
             </div>
           </div>
@@ -389,11 +413,7 @@ export default function AiMembershipDemoPage() {
       </section>
 
       <section id="how" className="mx-auto max-w-7xl px-6 py-18 lg:px-10">
-        <SectionTitle
-          eyebrow="成交流程"
-          title="用户从打开网站到进入私域，只需要 4 步"
-          desc="你要的核心不是一个普通展示站，而是一个能完成转化和导流的成交漏斗。"
-        />
+        <SectionTitle eyebrow="开通流程" title="4 步完成开通" />
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {steps.map((step, index) => (
@@ -408,42 +428,16 @@ export default function AiMembershipDemoPage() {
         </div>
       </section>
 
-      <section id="wechat" className="mx-auto max-w-7xl px-6 py-18 lg:px-10">
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="rounded-[32px] border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 to-slate-900 p-7">
-            <div className="text-sm uppercase tracking-[0.2em] text-cyan-200">客服承接区</div>
-            <h2 className="mt-3 text-3xl font-bold">先把微信成交链路跑通</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300">
-              在真实网站上线初期，建议所有购买按钮都能引导到这个区域。这样你可以先看用户点击和咨询情况，再决定正式支付接入的优先级。
-            </p>
-
-            <div className="mt-6 rounded-3xl border border-white/10 bg-black/20 p-5">
-              <div className="text-sm text-slate-400">客服微信</div>
-              <div className="mt-2 text-3xl font-bold text-white">flypig513</div>
-              <div className="mt-3 text-sm text-slate-300">
-                正式版这里可以加“一键复制微信号”按钮，也可以加你的企业微信二维码。
-              </div>
+      <section className="mx-auto max-w-7xl px-6 py-18 lg:px-10">
+        <div className="rounded-[32px] border border-amber-400/20 bg-amber-400/10 p-7">
+          <div className="text-sm uppercase tracking-[0.2em] text-amber-200">购买须知与退款说明</div>
+          <h2 className="mt-3 text-3xl font-bold">购买须知与退款说明</h2>
+          <div className="mt-6 grid gap-4 lg:grid-cols-2">
+            <div className="rounded-3xl border border-white/10 bg-black/20 p-5 text-sm leading-7 text-slate-200">
+              由于本产品属于数字服务，一经成功开通即会产生实际服务成本，因此在账号正常、服务正常的情况下，非账号问题、非服务异常情况通常不支持退款。我们会在购买前尽量把产品模式、使用方式和注意事项说明清楚，帮助你判断是否适合再下单。
             </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button className="rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-950">
-                复制微信号（后续接功能）
-              </button>
-              <button className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white">
-                预留小程序二维码位置
-              </button>
-            </div>
-          </div>
-
-          <div className="rounded-[32px] border border-white/10 bg-white/[0.04] p-7">
-            <div className="text-sm uppercase tracking-[0.2em] text-slate-400">正式站下一步</div>
-            <h3 className="mt-3 text-2xl font-bold">这几个功能再补上，就是真网站了</h3>
-            <div className="mt-6 space-y-3 text-sm text-slate-300">
-              <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">1. 接入你的真实域名</div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">2. 把当前页面部署到线上</div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">3. 给购买按钮接表单或支付</div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">4. 加入支付成功页</div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">5. 补上小程序二维码与订单引导</div>
+            <div className="rounded-3xl border border-white/10 bg-black/20 p-5 text-sm leading-7 text-slate-200">
+              如在正常使用过程中出现账号异常、被封或无法继续使用的情况，我们会先协助处理；若确认无法继续使用，将扣除 20 元服务费后按未使用天数进行退款。如未成功开通，或超过承诺时间仍未处理，也支持联系客服退款或重新交付。
             </div>
           </div>
         </div>
@@ -452,11 +446,7 @@ export default function AiMembershipDemoPage() {
       <section id="faq" className="mx-auto max-w-7xl px-6 pb-20 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.92fr]">
           <div>
-            <SectionTitle
-              eyebrow="常见问题"
-              title="把用户最关心的问题提前讲清楚，更容易成交"
-              desc="成交页不是只要好看，还要能消除疑虑。FAQ 是很关键的转化模块。"
-            />
+            <SectionTitle eyebrow="常见问题" title="购买前你可能关心这些" />
 
             <div className="mt-8 space-y-4">
               {faqs.map((item) => (
@@ -469,26 +459,25 @@ export default function AiMembershipDemoPage() {
           </div>
 
           <div className="rounded-[32px] border border-white/10 bg-slate-900/80 p-7">
-            <div className="text-sm uppercase tracking-[0.2em] text-cyan-300">现在最该做的事</div>
-            <h3 className="mt-3 text-3xl font-bold">把它部署成真实可访问的网站</h3>
+            <div className="text-sm uppercase tracking-[0.2em] text-cyan-300">付款后须知</div>
+            <h3 className="mt-3 text-3xl font-bold">付款后按提示联系微信即可</h3>
             <p className="mt-4 text-sm leading-7 text-slate-300">
-              当前这个页面已经接近真实落地页了。下一步不是再改文案，而是把它变成一个能通过域名访问的网站。
+              付款后请尽快联系微信 flypig513，并发送付款截图和购买产品名称，我们会按顺序尽快处理。
             </p>
 
             <div className="mt-6 space-y-3 text-sm text-slate-300">
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">部署到 Vercel 或 Netlify</div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">绑定你的域名</div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">先把购买按钮接到微信承接</div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">后续再接真实支付和小程序</div>
-            </div>
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <button className="rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-950">
-                继续做部署版
-              </button>
-              <button className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white">
-                下一步接支付
-              </button>
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                1. 扫码完成付款
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                2. 添加微信 flypig513
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                3. 发送付款截图和产品名称
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                4. 等待 5-30 分钟内处理
+              </div>
             </div>
           </div>
         </div>
@@ -500,7 +489,7 @@ export default function AiMembershipDemoPage() {
             <div className="font-semibold text-white">AI together</div>
             <div className="mt-1">AI 会员优惠汇总站 · 客服微信：flypig513</div>
           </div>
-          <div className="text-slate-500">当前版本：真实成交页 Demo / 下一步可直接部署上线</div>
+          <div className="text-slate-500">支持微信扫码付款 · 付款后联系客服处理</div>
         </div>
       </footer>
     </div>
